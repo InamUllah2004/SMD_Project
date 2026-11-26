@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "Pocket 502",
+    "slug": "pocket-502",
+    "version": "1.0.0",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.pockettable.game502"
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
