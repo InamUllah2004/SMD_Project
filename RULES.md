@@ -19,11 +19,11 @@ On your turn, cover the discard by matching its suit or rank, play a legal wild,
 
 A pending penalty takes priority over ordinary matching and wilds. A player facing a skip may hold a Jack and a 7♥ and still have to skip. After a Jack, a draw leaves the called suit in force until the Jack is covered.
 
-When the stock empties, preserve the visible discard and reshuffle the rest of the pile. If every other card is already in a hand, draw as many as exist and end the turn.
+When the stock empties, preserve the visible discard and reshuffle the rest of the pile. If every other card is already in a hand, draw as many as exist and end the turn. If a full lap of players can neither play nor draw, the table is blocked: the round ends and the player holding the lowest hand value wins it.
 
 ## Scoring
 
-Going out or playing 7♥ ends the round. A finishing 2 collects the accumulated debt immediately from the next seat. A finishing A♠ collects five immediately. Score after that draw.
+Going out or playing 7♥ ends the round. A finishing 2 collects the accumulated debt immediately from the next seat. A finishing A♠, or a finishing Ace that passes on the five-card debt, collects five immediately. Score after that draw.
 
 | Cards in your hand | Points per card |
 | --- | ---: |
@@ -41,7 +41,7 @@ For example, going out with 7♥ while holding Q♣ and 3♦ adds **15** to your
 2. If everyone reaches or passes 502 together, the lowest total wins.
 3. Otherwise, eliminate seats at or over 502 except this round’s winner. A protected winner keeps their full score and is checked again after the next round.
 
-**Edge-case decisions.** The reference gives both winner protection and end-of-match tie-breaks. This implementation checks the explicit match-ending conditions first. The site leaves equal lowest totals unspecified. In that case this app favors the round winner among tied seats, then seating order. If a rare six-seat deal leaves no eligible opener in the stock, the app redeals. These choices make each state playable.
+**Edge-case decisions.** The reference gives both winner protection and end-of-match tie-breaks. This implementation checks the explicit match-ending conditions first. The site leaves equal lowest totals unspecified. In that case this app favors the round winner among tied seats, then seating order. If a rare six-seat deal leaves no eligible opener in the stock, the app redeals. A blocked table (nobody can play or draw for a full lap) ends the round in favour of the lowest hand, so a match can never stall. These choices make each state playable.
 
 **Reference:** [SuitSaga 502 rules](https://502-game.vercel.app/rules) · [Online table and house-rule differences](https://502-game.vercel.app/house-rules)
 

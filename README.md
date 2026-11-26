@@ -14,7 +14,7 @@ npm.cmd start
 ```
 
 4. Open **Expo Go for SDK 57** on Android. Your phone and computer should be on the same Wi-Fi. Scan the terminal QR code from Expo Go.
-5. Tap **Deal the cards**. Tap an available card or **Draw 1**. Open **Scores** to check counts and running totals.
+5. Tap **Deal**. Tap a raised, brass-edged card to play it, or tap the draw pile (or **Draw**). Card counts and scores for every seat are shown at the top; **Scores** opens the full standings. **Rules** on the main menu explains every power card.
 
 Expo provides a matching build for [Android phones](https://expo.dev/go?device=true&platform=android&sdkVersion=57) and [Android emulators](https://expo.dev/go?device=false&platform=android&sdkVersion=57). The selected SDK, React Native version and animation package appear in [package.json](package.json).
 

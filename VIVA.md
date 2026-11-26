@@ -15,10 +15,10 @@ Suppose the discard is 9♥, your hand includes 2♥, and the next player has 2�
 | File | What to explain |
 | --- | --- |
 | index.js | Registers the React component with Expo. |
-| App.js | Controls the menu, match setup, screen selection, saved results and history screen. |
-| Table.js | Renders hand, discard, scoreboard, Jack selection, handoff, replay and results. A cancellable timer runs one bot turn at a time. |
+| App.js | Controls the menu, match setup (including pass-and-play names, remembered between launches), the Rules screen, saved results and the history screen. |
+| Table.js | Renders the seat strip, draw pile and discard, table log, fanned hand, Jack suit picker, 7♥ confirmation, pass-and-play handoff and round/match results. A cancellable timer runs one bot turn at a time; an eliminated human can skip ahead to the round result. |
 | components.js | Contains the reusable button, playing card, animated discard and visual styles. The layout wraps on narrow phones. |
-| game.js | Owns dealing, legal plays, penalties, recycling, scoring, elimination and bot decisions. It works without React. |
+| game.js | Owns dealing, legal plays, penalties, recycling, blocked-table detection, scoring, elimination, the table log and bot decisions. It works without React. |
 | history.js | Saves each result locally. When configured, it signs in anonymously and reads/writes match documents in Firestore. |
 | playerAuth.native.js | Keeps the anonymous Firebase login across native launches with AsyncStorage. |
 | playerAuth.js | Provides browser authentication for the Expo web preview. Metro picks the native file on phones. |
@@ -37,7 +37,11 @@ Suppose the discard is 9♥, your hand includes 2♥, and the next player has 2�
 
 **Why keep a separate penalty field?** The top card alone cannot say whether a player still owes four cards after two stacked 2s, or whether that debt has already been paid.
 
-**What happens if the human is eliminated in a solo game?** Their seat stops receiving turns. The bots continue and the human can see round summaries and the eventual winner.
+**What happens if the human is eliminated in a solo game?** Their seat stops receiving turns. The bots continue; the human can watch or tap Skip to result, which runs the bot turns instantly.
+
+**How do the bots decide?** `botMove` scores each legal card: it sheds expensive cards, keeps Jacks unless it is nearly out, prefers cards that leave follow-up plays in its hand, attacks a nearly-empty next player with 2s, 8s and A♠, and only plays 7♥ when its remaining hand is cheap. In simulation it wins about a third of four-player matches against three copies of the original greedy bot.
+
+**Can a match get stuck?** No. If a full lap of players can neither play nor draw, `drawOrSkip` ends the round and the lowest hand takes it.
 
 **How does the animation work?** TableCard wraps the discard in a Reanimated view. Changing the card key mounts the new discard and runs its short entering animation. The animation does not decide turn order.
 

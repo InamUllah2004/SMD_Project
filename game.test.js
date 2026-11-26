@@ -115,3 +115,61 @@ test('complete matches at every table size conserve all 52 distinct cards', () =
   }
 });
 
+test('a finishing ordinary Ace that passes the five-card debt still delivers it', () => {
+  const g = table([[card('A','Spades'),card('K')],[card('A','Diamonds')],[card('3')]]);
+  g.pile = [card('9','Spades')];
+  const n = play(play(g,0),0);
+  assert.equal(n.phase,'round'); assert.equal(n.roundWinner,1);
+  assert.equal(n.players[2].hand.length,6);
+});
+test('a locked table ends the round with the lowest hand instead of looping', () => {
+  let g = table([[card('K','Clubs'),card('3','Clubs')],[card('Q','Clubs')]]);
+  g.stock = []; g.pile = [card('9')];
+  g = drawOrSkip(g); assert.equal(g.phase,'play');
+  g = drawOrSkip(g);
+  assert.equal(g.phase,'round'); assert.equal(g.blocked,true); assert.equal(g.roundWinner,1);
+  assert.equal(g.players[0].added,15); assert.equal(g.players[1].added,10);
+});
+test('bots keep their Jack when an ordinary card works, and go out when they can', () => {
+  let g = table([[card('J','Clubs'),card('4'),card('K','Spades')],[card('3'),card('5'),card('6')]]);
+  g.turn = 0; g = botMove(g);
+  assert.equal(g.pile.at(-1).rank,'4');
+  g = table([[card('5')],[card('3'),card('6')]]);
+  assert.equal(botMove(g).phase,'round');
+});
+test('bots hold the 7 of hearts while their hand is still expensive', () => {
+  const g = table([[card('7'),card('4'),card('K','Spades'),card('Q','Clubs'),card('J','Diamonds'),card('2','Spades')],
+    [card('3','Clubs'),card('5','Clubs'),card('6','Clubs')]]);
+  const n = botMove(g);
+  assert.equal(n.phase,'play'); assert.equal(n.pile.at(-1).rank,'4');
+});
+test('the table log records each move with its seat', () => {
+  const g = play(table([[card('4'),card('K')],[card('3')]]),0);
+  assert.equal(g.log.at(-1).seat,0); assert.match(g.log.at(-1).text,/played 4♥/);
+});
+test('random players (illegal taps, optional draws, odd suit calls) never break a match', () => {
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  for (let m = 0; m < 400; m++) {
+    let g = newGame(Array.from({ length: 2 + (m % 5) }, (_, i) => 'P' + i));
+    for (let step = 0; g.phase !== 'finished'; step++) {
+      assert.ok(step < 200000, 'match did not finish');
+      if (g.phase === 'round') { g = nextRound(g); continue; }
+      assert.equal(g.players[g.turn].out, false);
+      const hand = g.players[g.turn].hand;
+      const roll = Math.random();
+      let n;
+      if (roll < 0.15) n = play(g, Math.floor(Math.random() * (hand.length + 2)) - 1, pick([...SUITS, 'Nope']));
+      else if (roll < 0.3) n = drawOrSkip(g);
+      else if (roll < 0.45) n = botMove(g);
+      else {
+        const legal = hand.map((c, i) => i).filter(i => canPlay(g, hand[i]));
+        n = legal.length ? play(g, pick(legal), pick(SUITS)) : drawOrSkip(g);
+      }
+      const all = [...n.stock, ...n.pile, ...n.players.flatMap(p => p.hand)];
+      assert.equal(new Set(all.map(c => c.rank + c.suit)).size, 52);
+      assert.equal(all.length, 52);
+      g = n;
+    }
+    assert.equal(g.players.filter(p => !p.out).length, 1);
+  }
+});
