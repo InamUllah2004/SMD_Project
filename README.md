@@ -52,7 +52,7 @@ The anonymous identity persists on the installation. Clearing app data or uninst
 
 ## Submission
 
-The `demo` folder contains actual screenshots and a gameplay recording from this project's Expo web build at a 412 × 892 mobile viewport. Open `gameplay.webm` in Edge or Chrome. The video shows a round played through the pass-and-play controls. The numbered PNGs also show the end of a full match and its saved result.
+The `demo` folder contains actual screenshots and a gameplay recording from this project's Expo web build at a 412 × 892 mobile viewport. Open `gameplay.webm` in Edge or Chrome. The video shows a round played through the pass-and-play controls. The numbered PNGs come from a complete 11-round match against two bots: the table, the scoreboard, a round result, the final result and its saved history entry.
 
 The source is ready for a GitHub repository whenever you choose to publish it. Use your actual device to capture any required native screenshots or recording. Bring the running app and your printed rubric, and fill the self-assessment using what you have personally demonstrated.
 
